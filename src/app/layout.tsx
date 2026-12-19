@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   title: "Assembleia de Deus Madureira",
   description: "Sistema de Gestão da Assembleia de Deus Madureira",
   icons: {
-    icon: "/logo-igreja.webp",
+    icon: "/favicon-igreja.png",
   },
 };
 
