@@ -44,41 +44,71 @@ function DashboardLayoutConteudo({
   const router = useRouter();
 
   useEffect(() => {
+    let ativo = true;
+
     async function carregarPerfil() {
-      const { data: auth, error: authError } =
-        await supabase.auth.getUser();
+      try {
+        const { data: auth, error: authError } =
+          await supabase.auth.getUser();
 
-      if (authError || !auth.user) {
-        router.replace("/");
-        return;
+        if (!ativo) return;
+
+        if (authError || !auth.user) {
+          router.replace("/");
+          return;
+        }
+
+        // Verifica se o usuário ainda precisa trocar a senha.
+        const primeiroAcesso =
+          auth.user.user_metadata?.primeiro_acesso === true;
+
+        if (primeiroAcesso) {
+          router.replace("/primeiro-acesso");
+          return;
+        }
+
+        const { data, error } = await supabase
+          .from("igreja_usuarios")
+          .select("nome, papel, nivel_acesso, ativo")
+          .eq("user_id", auth.user.id)
+          .single();
+
+        if (!ativo) return;
+
+        if (error || !data || !data.ativo) {
+          await supabase.auth.signOut();
+          router.replace("/");
+          return;
+        }
+
+        if (!["admin", "secretaria"].includes(data.papel)) {
+          await supabase.auth.signOut();
+          router.replace("/");
+          return;
+        }
+
+        setPerfil(data);
+        setCarregando(false);
+      } catch (error) {
+        console.error("Erro ao carregar perfil:", error);
+
+        if (ativo) {
+          router.replace("/");
+        }
       }
-
-      const { data, error } = await supabase
-        .from("igreja_usuarios")
-        .select("nome, papel, nivel_acesso, ativo")
-        .eq("user_id", auth.user.id)
-        .single();
-
-      if (error || !data || !data.ativo) {
-        router.replace("/");
-        return;
-      }
-
-      if (!["admin", "secretaria"].includes(data.papel)) {
-        router.replace("/");
-        return;
-      }
-
-      setPerfil(data);
-      setCarregando(false);
     }
 
-    carregarPerfil();
+    void carregarPerfil();
+
+    return () => {
+      ativo = false;
+    };
   }, [supabase, router]);
 
   async function sair() {
     await supabase.auth.signOut();
     router.replace("/");
+    router.refresh();
   }
 
   if (carregando || !perfil) {
@@ -139,7 +169,6 @@ function DashboardLayoutConteudo({
 
   return (
     <div className="min-h-screen bg-[#F4F6FA]">
-
       {/* Botão mobile */}
       <button
         onClick={() => setMobileAberto(!mobileAberto)}
@@ -172,8 +201,7 @@ function DashboardLayoutConteudo({
             : "-translate-x-full md:translate-x-0",
         ].join(" ")}
       >
-
-        {/* Identidade visual com a logo oficial */}
+        {/* Identidade visual */}
         <div
           className={`flex h-24 shrink-0 items-center gap-3 border-b border-white/10 ${
             menuExpandido
@@ -298,7 +326,7 @@ function DashboardLayoutConteudo({
           })}
         </nav>
 
-        {/* Rodapé do menu */}
+        {/* Rodapé */}
         <div className="shrink-0 border-t border-white/10 p-3">
           {menuExpandido && (
             <p className="mb-3 px-3 text-[10px] text-blue-200/50">
