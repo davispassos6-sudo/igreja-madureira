@@ -14,6 +14,7 @@ import {
   Loader2,
   Users,
   Settings,
+  ArrowRight,
 } from "lucide-react";
 
 type TipoAcesso = "admin" | "secretaria";
@@ -90,24 +91,27 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#101D35] px-4 py-10">
+    <main className="fixed inset-0 flex items-center justify-center overflow-hidden bg-[#0b1730] p-3 sm:p-5">
 
-      <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-blue-500/10 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-40 -right-20 h-96 w-96 rounded-full bg-amber-400/10 blur-3xl" />
+      {/* Fundo decorativo */}
+      <div className="pointer-events-none absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-blue-500/10 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 -right-40 h-[500px] w-[500px] rounded-full bg-amber-400/10 blur-3xl" />
 
-      <div className="relative z-10 grid w-full max-w-5xl overflow-hidden rounded-3xl bg-white shadow-2xl md:grid-cols-2">
+      {/* Cartão principal */}
+      <div className="relative z-10 grid h-full max-h-[850px] w-full max-w-6xl min-h-0 overflow-hidden rounded-3xl border border-white/10 bg-white shadow-2xl md:grid-cols-2">
 
         {/* Lado institucional */}
-        <section className="relative flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#142B50] via-[#193963] to-[#0E1B32] px-8 py-12 text-center text-white md:px-12">
+        <section className="relative flex min-h-0 flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#10264a] via-[#193963] to-[#0b1830] px-5 py-3 text-center text-white sm:px-10">
 
-          <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full border border-white/10" />
-          <div className="absolute -bottom-28 -left-20 h-72 w-72 rounded-full border border-white/10" />
+          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/10" />
+          <div className="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full border border-white/10" />
+          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(255,255,255,0.07),transparent_55%)]" />
 
-          {/* Logo oficial da igreja */}
-          <div className="relative z-10 flex h-36 w-36 items-center justify-center overflow-hidden rounded-3xl border border-amber-300/30 bg-white p-3 shadow-xl">
+          {/* Logo */}
+          <div className="relative z-10 flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-3xl border border-amber-300/30 bg-white p-2 shadow-2xl sm:h-32 sm:w-32">
             <Image
               src="/logo-igreja.webp"
-              alt="Logo oficial da Assembleia de Deus Madureira"
+              alt="Logo da Assembleia de Deus Madureira"
               width={683}
               height={376}
               priority
@@ -115,123 +119,147 @@ export default function LoginPage() {
             />
           </div>
 
-          <div className="relative z-10 mt-7">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-amber-300">
+          <div className="relative z-10 mt-4 sm:mt-6">
+            <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-amber-300 sm:text-xs">
               Bem-vindo
             </p>
 
-            <h1 className="mt-4 text-3xl font-bold leading-tight md:text-4xl">
+            <h1 className="mt-2 text-2xl font-extrabold tracking-tight sm:text-4xl">
               Assembleia de Deus
             </h1>
 
-            <p className="mt-2 text-xl font-medium tracking-widest text-amber-300">
+            <p className="mt-1 text-lg font-semibold tracking-[0.25em] text-amber-300 sm:text-2xl">
               Madureira
             </p>
 
-            <div className="mx-auto mt-7 h-1 w-16 rounded-full bg-amber-300" />
+            <div className="mx-auto mt-4 h-1 w-14 rounded-full bg-amber-300 sm:mt-6" />
 
-            <p className="mx-auto mt-7 max-w-xs text-sm leading-7 text-blue-100/80">
+            <p className="mx-auto mt-4 max-w-xs text-xs leading-6 text-blue-100/80 sm:mt-6 sm:text-sm sm:leading-7">
               Sistema de Gestão de Membros e Congregações.
               Organização, cuidado e administração em um só lugar.
             </p>
           </div>
 
-          <div className="relative z-10 mt-12 flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3">
-            <ShieldCheck size={18} className="text-amber-300" />
-            <span className="text-xs font-medium text-blue-100">
+          <div className="relative z-10 mt-5 flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 sm:mt-8 sm:px-5 sm:py-3">
+            <ShieldCheck size={17} className="text-amber-300" />
+            <span className="text-[11px] font-medium text-blue-100 sm:text-xs">
               Ambiente seguro e restrito
             </span>
           </div>
+
+          <p className="relative z-10 mt-4 text-[10px] text-blue-100/40">
+            Assembleia de Deus Madureira
+          </p>
         </section>
 
-        {/* Área de login */}
-        <section className="flex flex-col justify-center bg-white px-7 py-12 sm:px-12 md:px-14">
+        {/* Área de acesso */}
+        <section className="flex min-h-0 flex-col justify-center overflow-hidden bg-white px-5 py-4 sm:px-10 md:px-12 lg:px-16">
 
-          <div className="mb-7">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-blue-800">
-              Acesso ao sistema
-            </p>
+          <div className="mb-4 sm:mb-6">
+            <div className="mb-2 flex items-center gap-2">
+              <div className="h-1 w-7 rounded-full bg-amber-400" />
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.25em] text-blue-900 sm:text-xs">
+                Acesso ao sistema
+              </p>
+            </div>
 
-            <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900">
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
               Bem-vindo!
             </h2>
 
-            <p className="mt-3 text-sm leading-6 text-slate-500">
-              Selecione o tipo de acesso para continuar.
+            <p className="mt-1 text-xs text-slate-500 sm:mt-2 sm:text-sm">
+              Selecione seu tipo de acesso para continuar.
             </p>
           </div>
 
-          {/* Seleção do acesso */}
-          <div className="mb-7 grid grid-cols-2 gap-3">
+          {/* Tipo de acesso */}
+          <div className="mb-4 grid grid-cols-2 gap-3 sm:mb-5">
 
             <button
               type="button"
               onClick={() => trocarAcesso("admin")}
-              className={`flex flex-col items-center gap-3 rounded-xl border-2 p-4 text-center transition ${
+              className={`group flex items-center gap-3 rounded-2xl border-2 p-3 text-left transition-all duration-200 sm:p-4 ${
                 tipoAcesso === "admin"
-                  ? "border-[#142B50] bg-[#142B50] text-white shadow-lg"
-                  : "border-slate-200 bg-white text-slate-600 hover:border-blue-300"
+                  ? "border-[#17345d] bg-[#17345d] text-white shadow-lg shadow-blue-950/15"
+                  : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:bg-blue-50/50"
               }`}
             >
-              <div className={`rounded-xl p-3 ${
+              <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition sm:h-12 sm:w-12 ${
                 tipoAcesso === "admin"
                   ? "bg-white/10 text-amber-300"
                   : "bg-blue-50 text-blue-900"
               }`}>
-                <Settings size={25} />
+                <Settings size={22} />
               </div>
 
-              <span className="text-sm font-bold">
-                Administração
-              </span>
+              <div>
+                <span className="block text-xs font-bold sm:text-sm">
+                  Administração
+                </span>
+                <span className={`mt-1 hidden text-[10px] sm:block ${
+                  tipoAcesso === "admin" ? "text-blue-100/70" : "text-slate-400"
+                }`}>
+                  Acesso administrativo
+                </span>
+              </div>
             </button>
 
             <button
               type="button"
               onClick={() => trocarAcesso("secretaria")}
-              className={`flex flex-col items-center gap-3 rounded-xl border-2 p-4 text-center transition ${
+              className={`group flex items-center gap-3 rounded-2xl border-2 p-3 text-left transition-all duration-200 sm:p-4 ${
                 tipoAcesso === "secretaria"
-                  ? "border-[#142B50] bg-[#142B50] text-white shadow-lg"
-                  : "border-slate-200 bg-white text-slate-600 hover:border-blue-300"
+                  ? "border-[#17345d] bg-[#17345d] text-white shadow-lg shadow-blue-950/15"
+                  : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:bg-blue-50/50"
               }`}
             >
-              <div className={`rounded-xl p-3 ${
+              <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition sm:h-12 sm:w-12 ${
                 tipoAcesso === "secretaria"
                   ? "bg-white/10 text-amber-300"
                   : "bg-blue-50 text-blue-900"
               }`}>
-                <Users size={25} />
+                <Users size={22} />
               </div>
 
-              <span className="text-sm font-bold">
-                Secretaria
-              </span>
+              <div>
+                <span className="block text-xs font-bold sm:text-sm">
+                  Secretaria
+                </span>
+                <span className={`mt-1 hidden text-[10px] sm:block ${
+                  tipoAcesso === "secretaria" ? "text-blue-100/70" : "text-slate-400"
+                }`}>
+                  Acesso da secretaria
+                </span>
+              </div>
             </button>
 
           </div>
 
-          <div className="mb-6 rounded-xl bg-slate-50 px-4 py-3">
-            <p className="text-xs text-slate-500">
-              Acesso selecionado:
-            </p>
-            <p className="mt-1 text-sm font-bold text-[#142B50]">
-              {tipoAcesso === "admin"
-                ? "Administração"
-                : "Secretaria"}
-            </p>
+          {/* Acesso selecionado */}
+          <div className="mb-4 flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 px-4 py-2.5 sm:mb-5 sm:py-3">
+            <div>
+              <p className="text-[10px] text-slate-400 sm:text-xs">
+                Tipo de acesso selecionado
+              </p>
+              <p className="mt-0.5 text-xs font-bold text-[#17345d] sm:text-sm">
+                {tipoAcesso === "admin" ? "Administração" : "Secretaria"}
+              </p>
+            </div>
+            <ShieldCheck size={20} className="text-blue-900" />
           </div>
 
-          <form onSubmit={entrar} className="space-y-6">
+          {/* Formulário */}
+          <form onSubmit={entrar} className="space-y-3 sm:space-y-4">
 
             {/* E-mail */}
             <div>
-              <label className="mb-2 block text-sm font-semibold text-slate-700">
+              <label className="mb-1.5 block text-xs font-bold text-slate-700 sm:text-sm">
                 E-mail
               </label>
 
               <div className="relative">
                 <Mail
-                  size={19}
+                  size={18}
                   className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
                 />
 
@@ -241,20 +269,21 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="seuemail@exemplo.com"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-12 pr-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-800 focus:bg-white focus:ring-4 focus:ring-blue-900/10"
+                  autoComplete="username"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-800 focus:bg-white focus:ring-4 focus:ring-blue-900/10 sm:py-3.5"
                 />
               </div>
             </div>
 
             {/* Senha */}
             <div>
-              <label className="mb-2 block text-sm font-semibold text-slate-700">
+              <label className="mb-1.5 block text-xs font-bold text-slate-700 sm:text-sm">
                 Senha
               </label>
 
               <div className="relative">
                 <LockKeyhole
-                  size={19}
+                  size={18}
                   className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
                 />
 
@@ -264,7 +293,8 @@ export default function LoginPage() {
                   value={senha}
                   onChange={(e) => setSenha(e.target.value)}
                   placeholder="Digite sua senha"
-                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-12 pr-12 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-800 focus:bg-white focus:ring-4 focus:ring-blue-900/10"
+                  autoComplete="current-password"
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-12 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-800 focus:bg-white focus:ring-4 focus:ring-blue-900/10 sm:py-3.5"
                 />
 
                 <button
@@ -273,17 +303,17 @@ export default function LoginPage() {
                   className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-blue-900"
                   aria-label={mostrarSenha ? "Ocultar senha" : "Mostrar senha"}
                 >
-                  {mostrarSenha ? <EyeOff size={19} /> : <Eye size={19} />}
+                  {mostrarSenha ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
             </div>
 
-            {/* Recuperar senha */}
-            <div className="flex justify-end">
+            {/* Recuperação */}
+            <div className="flex justify-end pt-0.5">
               <button
                 type="button"
                 onClick={() => router.push("/recuperar-senha")}
-                className="text-sm font-semibold text-blue-800 transition hover:text-blue-950 hover:underline"
+                className="text-xs font-bold text-blue-800 transition hover:text-blue-950 hover:underline sm:text-sm"
               >
                 Esqueci minha senha
               </button>
@@ -291,7 +321,7 @@ export default function LoginPage() {
 
             {/* Erro */}
             {erro && (
-              <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+              <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700 sm:text-sm">
                 {erro}
               </div>
             )}
@@ -300,29 +330,33 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={carregando}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#142B50] to-[#1D4778] py-4 text-sm font-bold text-white shadow-lg shadow-blue-950/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-950/25 disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#142B50] to-[#1D4778] py-3.5 text-sm font-bold text-white shadow-lg shadow-blue-950/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-950/25 disabled:cursor-not-allowed disabled:opacity-60 sm:py-4"
             >
               {carregando ? (
                 <>
-                  <Loader2 size={19} className="animate-spin" />
+                  <Loader2 size={18} className="animate-spin" />
                   Entrando...
                 </>
               ) : (
-                `Entrar na ${tipoAcesso === "admin" ? "Administração" : "Secretaria"}`
+                <>
+                  Entrar na {tipoAcesso === "admin" ? "Administração" : "Secretaria"}
+                  <ArrowRight size={17} />
+                </>
               )}
             </button>
 
           </form>
 
-          <div className="mt-10 border-t border-slate-100 pt-6 text-center">
+          {/* Rodapé */}
+          <div className="mt-4 border-t border-slate-100 pt-3 text-center sm:mt-6 sm:pt-4">
             <div className="flex items-center justify-center gap-2 text-slate-400">
-              <ShieldCheck size={15} />
-              <p className="text-xs">
+              <ShieldCheck size={14} />
+              <p className="text-[10px] sm:text-xs">
                 Acesso exclusivo para usuários autorizados
               </p>
             </div>
 
-            <p className="mt-4 text-[11px] text-slate-400">
+            <p className="mt-2 text-[10px] text-slate-400">
               Assembleia de Deus Madureira · Sistema de Gestão
             </p>
           </div>
