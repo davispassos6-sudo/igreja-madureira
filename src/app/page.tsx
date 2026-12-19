@@ -91,24 +91,23 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="relative flex min-h-[100dvh] w-full items-center justify-center overflow-x-hidden bg-[#0b1730] p-3 sm:p-5">
+    <main className="relative flex min-h-[100dvh] w-full items-center justify-center overflow-x-hidden bg-[#0b1730] p-2 sm:p-5">
 
-      {/* Fundo decorativo */}
+      {/* Fundo */}
       <div className="pointer-events-none absolute -left-40 -top-40 h-[500px] w-[500px] rounded-full bg-blue-500/10 blur-3xl" />
       <div className="pointer-events-none absolute -bottom-40 -right-40 h-[500px] w-[500px] rounded-full bg-amber-400/10 blur-3xl" />
 
       {/* Cartão principal */}
       <div className="relative z-10 grid w-full max-w-6xl min-w-0 overflow-hidden rounded-2xl border border-white/10 bg-white shadow-2xl sm:rounded-3xl md:min-h-[650px] md:grid-cols-2">
 
-        {/* Lado institucional */}
-        <section className="relative flex min-w-0 flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#10264a] via-[#193963] to-[#0b1830] px-5 py-7 text-center text-white sm:px-10 md:py-8">
+        {/* Identidade institucional */}
+        <section className="relative flex min-w-0 flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#10264a] via-[#193963] to-[#0b1830] px-3 py-3 text-center text-white sm:px-10 sm:py-7 md:py-8">
 
           <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full border border-white/10" />
           <div className="pointer-events-none absolute -bottom-28 -left-20 h-72 w-72 rounded-full border border-white/10" />
-          <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(255,255,255,0.07),transparent_55%)]" />
 
           {/* Logo */}
-          <div className="relative z-10 flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-amber-300/30 bg-white p-2 shadow-2xl sm:h-28 sm:w-28 md:h-32 md:w-32">
+          <div className="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-amber-300/30 bg-white p-1.5 shadow-xl sm:h-24 sm:w-24 sm:rounded-2xl sm:p-2 md:h-32 md:w-32">
             <Image
               src="/logo-igreja.webp"
               alt="Logo da Assembleia de Deus Madureira"
@@ -119,84 +118,84 @@ export default function LoginPage() {
             />
           </div>
 
-          <div className="relative z-10 mt-3 sm:mt-5">
-            <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-amber-300 sm:text-xs">
+          <div className="relative z-10 mt-1 sm:mt-5">
+            <p className="hidden text-xs font-bold uppercase tracking-[0.35em] text-amber-300 sm:block">
               Bem-vindo
             </p>
 
-            <h1 className="mt-2 text-xl font-extrabold tracking-tight sm:text-3xl md:text-4xl">
+            <h1 className="text-base font-extrabold tracking-tight sm:mt-2 sm:text-3xl md:text-4xl">
               Assembleia de Deus
             </h1>
 
-            <p className="mt-1 text-base font-semibold tracking-[0.25em] text-amber-300 sm:text-xl md:text-2xl">
+            <p className="text-xs font-semibold tracking-[0.25em] text-amber-300 sm:mt-1 sm:text-xl md:text-2xl">
               Madureira
             </p>
 
-            <div className="mx-auto mt-3 h-1 w-14 rounded-full bg-amber-300 sm:mt-5" />
+            <div className="mx-auto mt-1.5 hidden h-1 w-14 rounded-full bg-amber-300 sm:mt-5 sm:block" />
 
-            <p className="mx-auto mt-3 max-w-xs text-xs leading-5 text-blue-100/80 sm:mt-5 sm:text-sm sm:leading-7">
+            <p className="mx-auto mt-3 hidden max-w-xs text-sm leading-7 text-blue-100/80 sm:block">
               Sistema de Gestão de Membros e Congregações.
               Organização, cuidado e administração em um só lugar.
             </p>
           </div>
 
-          <div className="relative z-10 mt-4 flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 sm:mt-6 sm:px-5 sm:py-3">
+          <div className="relative z-10 mt-2 hidden items-center gap-2 rounded-full border border-white/10 bg-white/5 px-5 py-3 sm:flex">
             <ShieldCheck size={17} className="text-amber-300" />
-            <span className="text-[11px] font-medium text-blue-100 sm:text-xs">
+            <span className="text-xs font-medium text-blue-100">
               Ambiente seguro e restrito
             </span>
           </div>
 
-          <p className="relative z-10 mt-3 text-[10px] text-blue-100/40">
+          <p className="relative z-10 mt-2 hidden text-[10px] text-blue-100/40 sm:block">
             Assembleia de Deus Madureira
           </p>
         </section>
 
-        {/* Área de acesso */}
-        <section className="flex min-w-0 flex-col justify-center bg-white px-5 py-7 sm:px-8 sm:py-9 md:px-10 lg:px-14">
+        {/* Formulário de acesso */}
+        <section className="flex min-w-0 flex-col justify-center bg-white px-4 py-3 sm:px-8 sm:py-7 md:px-10 lg:px-14">
 
-          <div className="mb-5 sm:mb-6">
-            <div className="mb-2 flex items-center gap-2">
+          <div className="mb-3 sm:mb-6">
+            <div className="mb-1 flex items-center gap-2 sm:mb-2">
               <div className="h-1 w-7 rounded-full bg-amber-400" />
-              <p className="text-[10px] font-extrabold uppercase tracking-[0.25em] text-blue-900 sm:text-xs">
+              <p className="text-[9px] font-extrabold uppercase tracking-[0.25em] text-blue-900 sm:text-xs">
                 Acesso ao sistema
               </p>
             </div>
 
-            <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+            <h2 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
               Bem-vindo!
             </h2>
 
-            <p className="mt-1 text-xs text-slate-500 sm:mt-2 sm:text-sm">
+            <p className="mt-0.5 text-[11px] text-slate-500 sm:mt-2 sm:text-sm">
               Selecione seu tipo de acesso para continuar.
             </p>
           </div>
 
-          {/* Tipo de acesso */}
-          <div className="mb-4 grid grid-cols-2 gap-2 sm:mb-5 sm:gap-3">
+          {/* Seleção de acesso */}
+          <div className="mb-3 grid grid-cols-2 gap-2 sm:mb-5 sm:gap-3">
 
             <button
               type="button"
               onClick={() => trocarAcesso("admin")}
-              className={`flex min-w-0 items-center gap-2 rounded-2xl border-2 p-2.5 text-left transition-all duration-200 sm:gap-3 sm:p-4 ${
+              className={`flex min-w-0 items-center gap-2 rounded-xl border-2 p-2 text-left transition-all sm:gap-3 sm:rounded-2xl sm:p-4 ${
                 tipoAcesso === "admin"
-                  ? "border-[#17345d] bg-[#17345d] text-white shadow-lg shadow-blue-950/15"
-                  : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:bg-blue-50/50"
+                  ? "border-[#17345d] bg-[#17345d] text-white shadow-lg"
+                  : "border-slate-200 bg-white text-slate-600 hover:border-blue-300"
               }`}
             >
-              <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-12 sm:w-12 ${
+              <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg sm:h-12 sm:w-12 sm:rounded-xl ${
                 tipoAcesso === "admin"
                   ? "bg-white/10 text-amber-300"
                   : "bg-blue-50 text-blue-900"
               }`}>
-                <Settings size={20} />
+                <Settings size={18} />
               </div>
 
               <div className="min-w-0">
-                <span className="block text-[11px] font-bold sm:text-sm">
+                <span className="block text-[10px] font-bold sm:text-sm">
                   Administração
                 </span>
-                <span className={`mt-1 hidden text-[10px] sm:block ${
+                <span className={`hidden text-[10px] sm:mt-1 sm:block ${
                   tipoAcesso === "admin" ? "text-blue-100/70" : "text-slate-400"
                 }`}>
                   Acesso administrativo
@@ -207,25 +206,25 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => trocarAcesso("secretaria")}
-              className={`flex min-w-0 items-center gap-2 rounded-2xl border-2 p-2.5 text-left transition-all duration-200 sm:gap-3 sm:p-4 ${
+              className={`flex min-w-0 items-center gap-2 rounded-xl border-2 p-2 text-left transition-all sm:gap-3 sm:rounded-2xl sm:p-4 ${
                 tipoAcesso === "secretaria"
-                  ? "border-[#17345d] bg-[#17345d] text-white shadow-lg shadow-blue-950/15"
-                  : "border-slate-200 bg-white text-slate-600 hover:border-blue-300 hover:bg-blue-50/50"
+                  ? "border-[#17345d] bg-[#17345d] text-white shadow-lg"
+                  : "border-slate-200 bg-white text-slate-600 hover:border-blue-300"
               }`}
             >
-              <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:h-12 sm:w-12 ${
+              <div className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg sm:h-12 sm:w-12 sm:rounded-xl ${
                 tipoAcesso === "secretaria"
                   ? "bg-white/10 text-amber-300"
                   : "bg-blue-50 text-blue-900"
               }`}>
-                <Users size={20} />
+                <Users size={18} />
               </div>
 
               <div className="min-w-0">
-                <span className="block text-[11px] font-bold sm:text-sm">
+                <span className="block text-[10px] font-bold sm:text-sm">
                   Secretaria
                 </span>
-                <span className={`mt-1 hidden text-[10px] sm:block ${
+                <span className={`hidden text-[10px] sm:mt-1 sm:block ${
                   tipoAcesso === "secretaria" ? "text-blue-100/70" : "text-slate-400"
                 }`}>
                   Acesso da secretaria
@@ -236,31 +235,31 @@ export default function LoginPage() {
           </div>
 
           {/* Acesso selecionado */}
-          <div className="mb-4 flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50 px-4 py-3 sm:mb-5">
+          <div className="mb-3 flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 sm:mb-5 sm:rounded-xl sm:px-4 sm:py-3">
             <div>
-              <p className="text-[10px] text-slate-400 sm:text-xs">
+              <p className="text-[9px] text-slate-400 sm:text-xs">
                 Tipo de acesso selecionado
               </p>
-              <p className="mt-0.5 text-xs font-bold text-[#17345d] sm:text-sm">
+              <p className="text-xs font-bold text-[#17345d] sm:mt-0.5 sm:text-sm">
                 {tipoAcesso === "admin" ? "Administração" : "Secretaria"}
               </p>
             </div>
-            <ShieldCheck size={20} className="text-blue-900" />
+            <ShieldCheck size={18} className="text-blue-900" />
           </div>
 
           {/* Formulário */}
-          <form onSubmit={entrar} className="space-y-3 sm:space-y-4">
+          <form onSubmit={entrar} className="space-y-2.5 sm:space-y-4">
 
             {/* E-mail */}
             <div>
-              <label className="mb-1.5 block text-xs font-bold text-slate-700 sm:text-sm">
+              <label className="mb-1 block text-[11px] font-bold text-slate-700 sm:mb-1.5 sm:text-sm">
                 E-mail
               </label>
 
               <div className="relative">
                 <Mail
-                  size={18}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                  size={17}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 sm:left-4"
                 />
 
                 <input
@@ -270,21 +269,21 @@ export default function LoginPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="seuemail@exemplo.com"
                   autoComplete="username"
-                  className="w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-800 focus:bg-white focus:ring-4 focus:ring-blue-900/10 sm:py-3.5"
+                  className="w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-3 text-xs text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-800 focus:bg-white focus:ring-4 focus:ring-blue-900/10 sm:rounded-xl sm:py-3.5 sm:pl-11 sm:pr-4 sm:text-sm"
                 />
               </div>
             </div>
 
             {/* Senha */}
             <div>
-              <label className="mb-1.5 block text-xs font-bold text-slate-700 sm:text-sm">
+              <label className="mb-1 block text-[11px] font-bold text-slate-700 sm:mb-1.5 sm:text-sm">
                 Senha
               </label>
 
               <div className="relative">
                 <LockKeyhole
-                  size={18}
-                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                  size={17}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 sm:left-4"
                 />
 
                 <input
@@ -294,53 +293,53 @@ export default function LoginPage() {
                   onChange={(e) => setSenha(e.target.value)}
                   placeholder="Digite sua senha"
                   autoComplete="current-password"
-                  className="w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-12 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-800 focus:bg-white focus:ring-4 focus:ring-blue-900/10 sm:py-3.5"
+                  className="w-full min-w-0 rounded-lg border border-slate-200 bg-slate-50 py-2.5 pl-10 pr-10 text-xs text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-800 focus:bg-white focus:ring-4 focus:ring-blue-900/10 sm:rounded-xl sm:py-3.5 sm:pl-11 sm:pr-12 sm:text-sm"
                 />
 
                 <button
                   type="button"
                   onClick={() => setMostrarSenha(!mostrarSenha)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-blue-900"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-blue-900 sm:right-4"
                   aria-label={mostrarSenha ? "Ocultar senha" : "Mostrar senha"}
                 >
-                  {mostrarSenha ? <EyeOff size={18} /> : <Eye size={18} />}
+                  {mostrarSenha ? <EyeOff size={17} /> : <Eye size={17} />}
                 </button>
               </div>
             </div>
 
-            {/* Recuperação */}
+            {/* Recuperar senha */}
             <div className="flex justify-end pt-0.5">
               <button
                 type="button"
                 onClick={() => router.push("/recuperar-senha")}
-                className="text-xs font-bold text-blue-800 transition hover:text-blue-950 hover:underline sm:text-sm"
+                className="text-[11px] font-bold text-blue-800 transition hover:text-blue-950 hover:underline sm:text-sm"
               >
                 Esqueci minha senha
               </button>
             </div>
 
-            {/* Erro */}
+            {/* Mensagem de erro */}
             {erro && (
-              <div className="break-words rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700 sm:text-sm">
+              <div className="break-words rounded-lg border border-red-200 bg-red-50 p-2.5 text-xs text-red-700 sm:rounded-xl sm:p-3 sm:text-sm">
                 {erro}
               </div>
             )}
 
-            {/* Entrar */}
+            {/* Botão entrar */}
             <button
               type="submit"
               disabled={carregando}
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#142B50] to-[#1D4778] px-3 py-3.5 text-center text-sm font-bold text-white shadow-lg shadow-blue-950/20 transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-blue-950/25 disabled:cursor-not-allowed disabled:opacity-60 sm:py-4"
+              className="flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#142B50] to-[#1D4778] px-3 py-3 text-center text-xs font-bold text-white shadow-lg shadow-blue-950/20 transition duration-300 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 sm:rounded-xl sm:py-4 sm:text-sm"
             >
               {carregando ? (
                 <>
-                  <Loader2 size={18} className="animate-spin" />
+                  <Loader2 size={17} className="animate-spin" />
                   Entrando...
                 </>
               ) : (
                 <>
                   Entrar na {tipoAcesso === "admin" ? "Administração" : "Secretaria"}
-                  <ArrowRight size={17} />
+                  <ArrowRight size={16} />
                 </>
               )}
             </button>
@@ -348,15 +347,15 @@ export default function LoginPage() {
           </form>
 
           {/* Rodapé */}
-          <div className="mt-5 border-t border-slate-100 pt-4 text-center sm:mt-6">
+          <div className="mt-3 border-t border-slate-100 pt-2 text-center sm:mt-6 sm:pt-4">
             <div className="flex items-center justify-center gap-2 text-slate-400">
-              <ShieldCheck size={14} />
-              <p className="text-[10px] sm:text-xs">
+              <ShieldCheck size={13} />
+              <p className="text-[9px] sm:text-xs">
                 Acesso exclusivo para usuários autorizados
               </p>
             </div>
 
-            <p className="mt-2 text-[10px] text-slate-400">
+            <p className="mt-1 text-[9px] text-slate-400">
               Assembleia de Deus Madureira · Sistema de Gestão
             </p>
           </div>
